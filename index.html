@@ -1,193 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f172a">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f172a">
 <title>3-Bet Zero-Wipeout App</title>
 <style>
-  :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --green: #10b981; --red: #ef4444; --accent: #3b82f6; }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); margin: 0; padding: 14px; max-width: 520px; margin-inline: auto; }
-  h1 { font-size: 1.1rem; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
-  .banner { padding: 13px; border-radius: 10px; text-align: center; font-weight: 800; font-size: 1.05rem; margin-bottom: 12px; }
-  .go { background: rgba(16, 185, 129, 0.2); border: 2px solid var(--green); color: #34d399; }
-  .skip { background: rgba(239, 68, 68, 0.2); border: 2px solid var(--red); color: #f87171; }
-  .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid #334155; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
-  input { width: 100%; background: #0f172a; border: 1px solid #475569; color: #fff; padding: 10px; border-radius: 8px; font-size: 1rem; font-weight: 700; }
-  .mode-btns { display: flex; gap: 6px; margin-top: 4px; }
-  .mode-btns button { flex: 1; background: #334155; color: #cbd5e1; border: 1px solid transparent; padding: 8px 4px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-  .mode-btns button.active { background: rgba(59, 130, 246, 0.25); border-color: var(--accent); color: #fff; }
-  .stake-box { background: #0f172a; padding: 10px; border-radius: 8px; border-left: 4px solid var(--accent); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-  .stake-box.spear { border-left-color: var(--green); }
-  .stake-amt { font-size: 1.15rem; font-weight: 800; }
-  .sub { font-size: 0.72rem; color: var(--muted); }
-  .stat { background: #0f172a; padding: 9px; border-radius: 8px; text-align: center; }
-  .stat-val { font-size: 1rem; font-weight: 800; margin-top: 2px; }
-  .btn-sync { background: #334155; border: 1px solid #475569; color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
-  .match-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 0.82rem; cursor: pointer; }
-  .badge { padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: #334155; }
-  .pos { color: #34d399; font-weight: 700; }
-  .neg { color: #f87171; font-weight: 700; }
+  :root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--green:#10b981;--red:#ef4444;--accent:#3b82f6}
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{background:var(--bg);color:var(--text);margin:0;padding:14px;max-width:520px;margin-inline:auto}
+  h1{font-size:1.1rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+  .banner{padding:13px;border-radius:10px;text-align:center;font-weight:800;font-size:1.05rem;margin-bottom:12px}
+  .go{background:rgba(16,185,129,.2);border:2px solid var(--green);color:#34d399}
+  .skip{background:rgba(239,68,68,.2);border:2px solid var(--red);color:#f87171}
+  .card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid #334155}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+  label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:4px}
+  input{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;padding:10px;border-radius:8px;font-size:1rem;font-weight:700}
+  .mode-btns{display:flex;gap:6px;margin-top:4px}
+  .mode-btns button{flex:1;background:#334155;color:#cbd5e1;border:1px solid transparent;padding:8px 4px;border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer}
+  .mode-btns button.active{background:rgba(59,130,246,.25);border-color:var(--accent);color:#fff}
+  .stake-box{background:#0f172a;padding:10px;border-radius:8px;border-left:4px solid var(--accent);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .stake-box.spear{border-left-color:var(--green)}
+  .stake-amt{font-size:1.15rem;font-weight:800}.sub{font-size:.72rem;color:var(--muted)}
+  .stat{background:#0f172a;padding:9px;border-radius:8px;text-align:center}.stat-val{font-size:1rem;font-weight:800;margin-top:2px}
+  .btn-sync{background:#334155;border:1px solid #475569;color:#fff;padding:6px 10px;border-radius:6px;font-size:.75rem;cursor:pointer}
+  .btn-confirm{width:100%;background:var(--green);color:#064e3b;border:none;padding:13px;border-radius:10px;font-size:1rem;font-weight:800;margin-top:10px;cursor:pointer}
+  .btn-confirm:disabled{background:#334155;color:#64748b;cursor:not-allowed}
+  .match-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #334155;font-size:.82rem;cursor:pointer}
+  .badge{padding:2px 7px;border-radius:6px;font-size:.7rem;font-weight:700;background:#334155}.pos{color:#34d399;font-weight:700}.neg{color:#f87171;font-weight:700}
 </style>
 </head>
 <body>
-
-<h1>
-  <span>⚽ 3-Bet Live App</span>
-  <button class="btn-sync" onclick="syncCloud()">🔄 Sync Cloud</button>
-</h1>
-
-<div id="statusBanner" class="banner go">✅ GO — ODDS MARGIN PASSES</div>
-
+<h1><span>3-Bet Live App</span><button class="btn-sync" onclick="syncCloud()">Sync Cloud</button></h1>
+<div id="statusBanner" class="banner go">GO - ODDS MARGIN PASSES</div>
 <div class="card">
-  <div class="row2">
-    <div class="stat">
-      <div class="sub">Cloud Live Bankroll</div>
-      <div class="stat-val pos" id="bankrollDisplay">₹5,000</div>
-    </div>
-    <div class="stat">
-      <div class="sub">Active Match Budget</div>
-      <div class="stat-val" id="activeBudgetDisplay">₹2,500</div>
-    </div>
-  </div>
-
-  <div class="row2">
-    <div>
-      <label>Selected Match</label>
-      <input type="text" id="matchName" placeholder="Tap match below">
-    </div>
-    <div>
-      <label>Unit Mode</label>
-      <div class="mode-btns">
-        <button id="btn50" class="active" onclick="setMode(0.5)">50% (2 Games)</button>
-        <button id="btn100" onclick="setMode(1.0)">100% (1 Game)</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="row3">
-    <div>
-      <label>1. Under 2.5</label>
-      <input type="number" step="0.01" id="o1" value="1.75" oninput="calculate()">
-    </div>
-    <div>
-      <label>2. BTTS No O2.5</label>
-      <input type="number" step="0.01" id="o2" value="7.80" oninput="calculate()">
-    </div>
-    <div>
-      <label>3. BTTS Yes O2.5</label>
-      <input type="number" step="0.01" id="o3" value="3.85" oninput="calculate()">
-    </div>
-  </div>
-
-  <div class="stake-box">
-    <div><strong>Bet 1: Under 2.5</strong><div class="sub">0-0, 1-0, 0-1, 1-1, 2-0, 0-2</div></div>
-    <div class="stake-amt" id="s1">₹1,408</div>
-  </div>
-  <div class="stake-box">
-    <div><strong>Bet 2: BTTS No & O2.5</strong><div class="sub">3-0, 0-3, 4-0, 0-4+</div></div>
-    <div class="stake-amt" id="s2">₹316</div>
-  </div>
-  <div class="stake-box spear">
-    <div><strong>Bet 3: BTTS Yes & O2.5</strong><div class="sub">Spear: 2-1, 1-2, 2-2, 3-1+</div></div>
-    <div class="stake-amt" id="s3">₹776</div>
-  </div>
-
-  <div class="row3">
-    <div class="stat"><div class="sub">Shield 1</div><div class="stat-val neg" id="pnl1Display">-₹36</div></div>
-    <div class="stat"><div class="sub">Shield 2</div><div class="stat-val neg" id="pnl2Display">-₹35</div></div>
-    <div class="stat"><div class="sub">Spear Win</div><div class="stat-val pos" id="pnl3Display">+₹488</div></div>
-  </div>
+  <div class="row2"><div class="stat"><div class="sub">Cloud Live Bankroll</div><div class="stat-val pos" id="bankrollDisplay">5,000</div></div><div class="stat"><div class="sub">Active Match Budget</div><div class="stat-val" id="activeBudgetDisplay">2,500</div></div></div>
+  <div class="row2"><div><label>Selected Match (Tap Below)</label><input type="text" id="matchName" placeholder="Tap match in Radar" readonly></div><div><label>Unit Mode</label><div class="mode-btns"><button id="btn50" class="active" onclick="setMode(0.5)">50% (2 Games)</button><button id="btn100" onclick="setMode(1.0)">100% (1 Game)</button></div></div></div>
+  <div class="row3"><div><label>1. Under 2.5</label><input type="number" step="0.01" id="o1" value="1.75" oninput="calculate()"></div><div><label>2. BTTS No O2.5</label><input type="number" step="0.01" id="o2" value="7.80" oninput="calculate()"></div><div><label>3. BTTS Yes O2.5</label><input type="number" step="0.01" id="o3" value="3.85" oninput="calculate()"></div></div>
+  <div class="stake-box"><div><strong>Bet 1: Under 2.5</strong><div class="sub">0-0, 1-0, 0-1, 1-1, 2-0, 0-2</div></div><div class="stake-amt" id="s1">1,408</div></div>
+  <div class="stake-box"><div><strong>Bet 2: BTTS No & O2.5</strong><div class="sub">3-0, 0-3, 4-0, 0-4+</div></div><div class="stake-amt" id="s2">316</div></div>
+  <div class="stake-box spear"><div><strong>Bet 3: BTTS Yes & O2.5</strong><div class="sub">Spear: 2-1, 1-2, 2-2, 3-1+</div></div><div class="stake-amt" id="s3">776</div></div>
+  <div class="row3"><div class="stat"><div class="sub">Shield 1</div><div class="stat-val neg" id="pnl1Display">-36</div></div><div class="stat"><div class="sub">Shield 2</div><div class="stat-val neg" id="pnl2Display">-35</div></div><div class="stat"><div class="sub">Spear Win</div><div class="stat-val pos" id="pnl3Display">+488</div></div></div>
+  <button id="confirmBtn" class="btn-confirm" onclick="confirmBet()" disabled>Select a Match Below to Confirm</button>
 </div>
-
-<div class="card">
-  <div style="font-weight:700; margin-bottom:6px;">📡 Cloud Radar & Auto-Settlement</div>
-  <div id="radarList"><div class="sub">Tap Sync Cloud to load today's matches...</div></div>
-</div>
-
+<div class="card"><div style="font-weight:700;margin-bottom:6px">Cloud Radar & Auto-Settlement</div><div id="radarList"><div class="sub">Save your Publishable Key below and tap Sync Cloud...</div></div></div>
+<div class="card"><label>One-Time Setup: Paste Supabase Publishable Key (sb_publishable_...)</label><div style="display:flex;gap:8px"><input type="text" id="keyInput" placeholder="sb_publishable_..."><button class="btn-sync" style="background:#10b981;color:#064e3b;font-weight:800" onclick="saveKey()">Save</button></div></div>
 <script>
-  const SB_URL = "YOUR_SUPABASE_URL";
-  const SB_ANON = "YOUR_SUPABASE_PUBLISHABLE_KEY";
-  let bankroll = 5000, unitRatio = 0.5;
-
-  function setMode(r) {
-    unitRatio = r;
-    document.getElementById('btn50').className = r === 0.5 ? 'active' : '';
-    document.getElementById('btn100').className = r === 1.0 ? 'active' : '';
-    calculate();
-    if (SB_URL.startsWith("http")) {
-      fetch(`${SB_URL}/rest/v1/bankroll_state?id=eq.1`, {
-        method: "PATCH",
-        headers: { "apikey": SB_ANON, "Authorization": `Bearer ${SB_ANON}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ unit_ratio: r })
-      });
-    }
-  }
-
-  function calculate() {
-    const B = Math.round(bankroll * unitRatio);
-    document.getElementById('bankrollDisplay').innerText = '₹' + Math.round(bankroll).toLocaleString('en-IN');
-    document.getElementById('activeBudgetDisplay').innerText = '₹' + B.toLocaleString('en-IN');
-
-    const o1 = parseFloat(document.getElementById('o1').value) || 1.01;
-    const o2 = parseFloat(document.getElementById('o2').value) || 1.01;
-    const o3 = parseFloat(document.getElementById('o3').value) || 1.01;
-
-    const overround = (1/o1) + (1/o2) + (1/o3);
-    const lossFrac = Math.max(0.012, (overround - 1) * 0.45);
-    const rShield = B * (1 - lossFrac);
-
-    const s1 = Math.round(rShield / o1);
-    const s2 = Math.round(rShield / o2);
-    const s3 = Math.max(0, B - s1 - s2);
-
-    const p1 = (s1 * o1) - B, p2 = (s2 * o2) - B, p3 = (s3 * o3) - B;
-    document.getElementById('s1').innerText = '₹' + s1.toLocaleString('en-IN');
-    document.getElementById('s2').innerText = '₹' + s2.toLocaleString('en-IN');
-    document.getElementById('s3').innerText = '₹' + s3.toLocaleString('en-IN');
-
-    document.getElementById('pnl1Display').innerText = `${p1>=0?'+':'-'}₹${Math.abs(p1).toFixed(0)}`;
-    document.getElementById('pnl2Display').innerText = `${p2>=0?'+':'-'}₹${Math.abs(p2).toFixed(0)}`;
-    document.getElementById('pnl3Display').innerText = `${p3>=0?'+':'-'}₹${Math.abs(p3).toFixed(0)} (+${(p3/B*100).toFixed(1)}%)`;
-
-    const banner = document.getElementById('statusBanner');
-    if ((Math.min(p1, p2) / B) >= -0.035 && (p3 / B) >= 0.14) {
-      banner.className = 'banner go';
-      banner.innerText = '✅ GO — ODDS MARGIN PASSES';
-    } else {
-      banner.className = 'banner skip';
-      banner.innerText = '⛔ SKIP — LOW UPSIDE OR HIGH MARGIN';
-    }
-  }
-
-  async function syncCloud() {
-    if (!SB_URL.startsWith("http")) return;
-    const h = { "apikey": SB_ANON, "Authorization": `Bearer ${SB_ANON}` };
-    const bRes = await fetch(`${SB_URL}/rest/v1/bankroll_state?id=eq.1`, { headers: h }).then(r => r.json());
-    if (bRes[0]) {
-      bankroll = parseFloat(bRes[0].current_balance);
-      unitRatio = parseFloat(bRes[0].unit_ratio);
-      setMode(unitRatio);
-    }
-    const mRes = await fetch(`${SB_URL}/rest/v1/tracked_matches?order=kickoff_utc.asc&limit=15`, { headers: h }).then(r => r.json());
-    const box = document.getElementById('radarList');
-    box.innerHTML = mRes.length ? '' : '<div class="sub">No matches in database yet.</div>';
-    mRes.forEach(m => {
-      const div = document.createElement('div');
-      div.className = 'match-item';
-      div.onclick = () => { document.getElementById('matchName').value = m.match_name; };
-      div.innerHTML = `<div><strong>${m.match_name}</strong><div class="sub">${m.kickoff_ist} • ${m.league || ''}</div></div><span class="badge">${m.status}</span>`;
-      box.appendChild(div);
-    });
-  }
-
-  calculate();
-  syncCloud();
+  const SB_URL="https://" + "uwhpitdzmchpnmnaxelr.supabase.co";let SB_ANON=localStorage.getItem('sb_anon_key')||"";document.getElementById('keyInput').value=SB_ANON;
+  let bankroll=5000,unitRatio=0.5,selectedFixtureId=null,curS1=0,curS2=0,curS3=0,curP1=0,curP2=0,curP3=0;
+  function saveKey(){SB_ANON=document.getElementById('keyInput').value.trim();localStorage.setItem('sb_anon_key',SB_ANON);syncCloud()}
+  function setMode(r){unitRatio=r;document.getElementById('btn50').className=r===0.5?'active':'';document.getElementById('btn100').className=r===1.0?'active':'';calculate();if(SB_ANON)fetch(SB_URL+'/rest/v1/bankroll_state?id=eq.1',{method:'PATCH',headers:{'apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON,'Content-Type':'application/json'},body:JSON.stringify({unit_ratio:r})})}
+  function calculate(){const B=Math.round(bankroll*unitRatio);document.getElementById('bankrollDisplay').innerText='₹'+Math.round(bankroll).toLocaleString('en-IN');document.getElementById('activeBudgetDisplay').innerText='₹'+B.toLocaleString('en-IN');const o1=parseFloat(document.getElementById('o1').value)||1.01,o2=parseFloat(document.getElementById('o2').value)||1.01,o3=parseFloat(document.getElementById('o3').value)||1.01,ov=(1/o1)+(1/o2)+(1/o3),lf=Math.max(0.012,(ov-1)*0.45),rs=B*(1-lf);curS1=Math.round(rs/o1);curS2=Math.round(rs/o2);curS3=Math.max(0,B-curS1-curS2);curP1=Math.round((curS1*o1-B)*100)/100;curP2=Math.round((curS2*o2-B)*100)/100;curP3=Math.round((curS3*o3-B)*100)/100;document.getElementById('s1').innerText='₹'+curS1.toLocaleString('en-IN');document.getElementById('s2').innerText='₹'+curS2.toLocaleString('en-IN');document.getElementById('s3').innerText='₹'+curS3.toLocaleString('en-IN');document.getElementById('pnl1Display').innerText=(curP1>=0?'+':'-')+'₹'+Math.abs(curP1).toFixed(0);document.getElementById('pnl2Display').innerText=(curP2>=0?'+':'-')+'₹'+Math.abs(curP2).toFixed(0);document.getElementById('pnl3Display').innerText=(curP3>=0?'+':'-')+'₹'+Math.abs(curP3).toFixed(0)+' (+'+(curP3/B*100).toFixed(1)+'%)';const isGo=(Math.min(curP1,curP2)/B)>=-0.035&&(curP3/B)>=0.14,b=document.getElementById('statusBanner'),btn=document.getElementById('confirmBtn');b.className=isGo?'banner go':'banner skip';b.innerText=isGo?'GO - ODDS MARGIN PASSES':'SKIP - LOW UPSIDE OR HIGH MARGIN';if(selectedFixtureId&&isGo){btn.disabled=false;btn.innerText='Confirm Bet Placed (Enable Auto-Settle)'}else if(selectedFixtureId&&!isGo){btn.disabled=true;btn.innerText='SKIP - Margin Gate Failed'}}
+  async function confirmBet(){if(!selectedFixtureId||!SB_ANON)return;const o1=parseFloat(document.getElementById('o1').value),o2=parseFloat(document.getElementById('o2').value),o3=parseFloat(document.getElementById('o3').value);await fetch(SB_URL+'/rest/v1/tracked_matches?fixture_id=eq.'+selectedFixtureId,{method:'PATCH',headers:{'apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON,'Content-Type':'application/json'},body:JSON.stringify({status:'ACTIVE_BET',o1:o1,o2:o2,o3:o3,s1:curS1,s2:curS2,s3:curS3,pnl1:curP1,pnl2:curP2,pnl3:curP3})});alert('Confirmed! Locked in for auto-settlement.');syncCloud()}
+  async function syncCloud(){if(!SB_ANON)return;const h={'apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON},bRes=await fetch(SB_URL+'/rest/v1/bankroll_state?id=eq.1',{headers:h}).then(r=>r.json());if(bRes&&bRes[0]){bankroll=parseFloat(bRes[0].current_balance);unitRatio=parseFloat(bRes[0].unit_ratio);setMode(unitRatio)}const mRes=await fetch(SB_URL+'/rest/v1/tracked_matches?order=kickoff_utc.asc&limit=15',{headers:h}).then(r=>r.json()),box=document.getElementById('radarList');box.textContent='';if(!mRes.length){const e=document.createElement('div');e.className='sub';e.textContent='No matches in database yet.';box.appendChild(e);return}mRes.forEach(m=>{const d=document.createElement('div');d.className='match-item';d.onclick=()=>{selectedFixtureId=m.fixture_id;document.getElementById('matchName').value=m.match_name;calculate()};const l=document.createElement('div'),t=document.createElement('strong');t.textContent=m.match_name;const s=document.createElement('div');s.className='sub';const st=m.final_score?' - '+m.final_score+' ('+(m.realized_pnl>=0?'+':'')+'₹'+m.realized_pnl+')':'';s.textContent=m.kickoff_ist+' - '+(m.league||'')+st;l.appendChild(t);l.appendChild(s);const bg=document.createElement('span');bg.className='badge';bg.textContent=m.status;d.appendChild(l);d.appendChild(bg);box.appendChild(d)})}
+  calculate();syncCloud();
 </script>
 </body>
 </html>
