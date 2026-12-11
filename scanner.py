@@ -1,4 +1,4 @@
-import os, requests
+import os, time, requests
 from datetime import datetime, timezone, timedelta
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -20,6 +20,22 @@ def get_bankroll():
     r = requests.get(SB_URL + "/rest/v1/bankroll_state?id=eq.1", headers=SB_HEADERS).json()
     return r[0] if r else {"current_balance": 5000, "unit_ratio": 0.5}
 
+def team_form_stats(team_id):
+    time.sleep(6.5) # Respects football-data.org 10 req/min free limit
+    u = "https://" + "api.football-data.org/v4/teams/" + str(team_id) + "/matches?status=FINISHED&limit=10"
+    res = requests.get(u, headers=FD_HEADERS).json()
+    games = res.get("matches", [])
+    if len(games) < 5:
+        return 0.0, 0.0
+    total_goals, btts_hits = 0, 0
+    for g in games:
+        gh = g.get("score", {}).get("fullTime", {}).get("home") or 0
+        ga = g.get("score", {}).get("fullTime", {}).get("away") or 0
+        total_goals += (gh + ga)
+        if gh >= 1 and ga >= 1:
+            btts_hits += 1
+    return total_goals / len(games), (btts_hits / len(games)) * 100.0
+
 def morning_scan():
     now_ist = datetime.now(IST)
     d1 = now_ist.strftime("%Y-%m-%d")
@@ -33,15 +49,27 @@ def morning_scan():
         ko_utc = datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00"))
         if ko_utc < datetime.now(timezone.utc) - timedelta(minutes=20):
             continue
+
+        h_avg, h_btts = team_form_stats(m["homeTeam"]["id"])
+        a_avg, a_btts = team_form_stats(m["awayTeam"]["id"])
+        comb_avg = round((h_avg + a_avg) / 2.0, 2)
+        comb_btts = round((h_btts + a_btts) / 2.0, 1)
+
+        # Strict Pre-Match Filter: Avg Goals >= 2.60/match AND Combined BTTS >= 55%
+        if comb_avg < 2.60 or comb_btts < 55.0:
+            continue
+
         fid = m["id"]
         name = m["homeTeam"]["shortName"] + " vs " + m["awayTeam"]["shortName"]
         ko_ist = ko_utc.astimezone(IST).strftime("%I:%M %p IST")
         requests.post(SB_URL + "/rest/v1/tracked_matches", headers=SB_HEADERS, json={
-            "fixture_id": fid, "match_name": name, "league": m["competition"]["name"],
+            "fixture_id": fid, "match_name": name,
+            "league": f"{m['competition']['name']} (Avg {comb_avg}g | BTTS {comb_btts}%)",
             "kickoff_ist": ko_ist, "kickoff_utc": ko_utc.isoformat(), "status": "SCHEDULED"
         })
-        shortlist.append("• " + name + " (" + ko_ist + ")")
-    notify("Today's Football Radar", "\n".join(shortlist[:12]) if shortlist else "No target league fixtures scheduled today.")
+        shortlist.append(f"• {name} ({ko_ist}) [{comb_avg}g | {comb_btts}%]")
+
+    notify("Today's Qualified Radar", "\n".join(shortlist[:12]) if shortlist else "No matches passed the Goal-Fest stats filter today.")
 
 def live_watchdog():
     now_utc = datetime.now(timezone.utc)
