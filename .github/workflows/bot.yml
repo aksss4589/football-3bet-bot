@@ -1,0 +1,32 @@
+name: Football 3-Bet Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (morning or live)'
+        required: true
+        default: 'morning'
+  schedule:
+    # Morning Scan at 9:00 AM IST (03:30 UTC)
+    - cron: '30 3 * * *'
+    # Live Watchdog every 2 minutes during peak football hours (5:30 PM - 3:30 AM IST / 12:00 - 22:00 UTC)
+    - cron: '*/2 12-22 * * *'
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Execute Scanner
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 3 * * *' && 'morning' || 'live') }}
+        run: python scanner.py
