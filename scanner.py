@@ -73,8 +73,12 @@ def live_watchdog():
     for m in matches:
         fid = m["fixture_id"]
         ko = datetime.fromisoformat(m["kickoff_utc"])
-        mins_since_ko = (now_utc - ko).total_seconds() / 60.0
-        if mins_since_ko < 14 or mins_since_ko > 140:
+        mins = (now_utc - ko).total_seconds() / 60.0
+
+        # Surgical API windows: only call API at 14-21 mins (entry) or 112-135 mins (settlement)
+        in_entry_window = (m["status"] in ("SCHEDULED", "ALERTED_15")) and (14 <= mins <= 22)
+        in_settle_window = (m["status"] == "ACTIVE_BET") and (112 <= mins <= 135)
+        if not (in_entry_window or in_settle_window):
             continue
 
         fx_url = "https://" + "v3.football.api-sports.io/fixtures?id=" + str(fid)
