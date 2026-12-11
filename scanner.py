@@ -21,7 +21,7 @@ def get_bankroll():
     return r[0] if r else {"current_balance": 5000, "unit_ratio": 0.5}
 
 def team_form_stats(team_id):
-    time.sleep(6.5) # Respects football-data.org 10 req/min free limit
+    time.sleep(6.5)
     u = "https://" + "api.football-data.org/v4/teams/" + str(team_id) + "/matches?status=FINISHED&limit=10"
     res = requests.get(u, headers=FD_HEADERS).json()
     games = res.get("matches", [])
@@ -37,6 +37,7 @@ def team_form_stats(team_id):
     return total_goals / len(games), (btts_hits / len(games)) * 100.0
 
 def morning_scan():
+    requests.delete(SB_URL + "/rest/v1/tracked_matches?status=eq.SCHEDULED", headers=SB_HEADERS)
     now_ist = datetime.now(IST)
     d1 = now_ist.strftime("%Y-%m-%d")
     d2 = (now_ist + timedelta(days=1)).strftime("%Y-%m-%d")
@@ -55,7 +56,6 @@ def morning_scan():
         comb_avg = round((h_avg + a_avg) / 2.0, 2)
         comb_btts = round((h_btts + a_btts) / 2.0, 1)
 
-        # Strict Pre-Match Filter: Avg Goals >= 2.60/match AND Combined BTTS >= 55%
         if comb_avg < 2.60 or comb_btts < 55.0:
             continue
 
