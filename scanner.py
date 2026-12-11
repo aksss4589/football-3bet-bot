@@ -108,7 +108,7 @@ def live_watchdog():
                 pnl1, pnl2, pnl3 = round(s1*o1 - budget, 2), round(s2*o2 - budget, 2), round(s3*o3 - budget, 2)
 
                 requests.patch(f"{SB_URL}/rest/v1/tracked_matches?fixture_id=eq.{fid}", headers=SB_HEADERS, json={
-                    "status": "ACTIVE_BET", "o1": o1, "o2": o2, "o3": o3,
+                    "status": "ALERTED_18", "o1": o1, "o2": o2, "o3": o3,
                     "s1": s1, "s2": s2, "s3": s3, "pnl1": pnl1, "pnl2": pnl2, "pnl3": pnl3
                 })
                 msg = f"1. Under 2.5: ₹{s1}\n2. BTTS No & O2.5: ₹{s2}\n3. BTTS Yes & O2.5: ₹{s3}\nVerify GO on your screen!"
